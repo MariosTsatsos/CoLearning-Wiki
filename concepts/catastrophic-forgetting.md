@@ -56,6 +56,17 @@ Catastrophic forgetting is the abrupt loss of what a neural network learned earl
 
 - Humans and other animals appear able to learn continually. Kirkpatrick et al. report evidence that the mammalian brain may avoid catastrophic forgetting by protecting previously acquired knowledge in neocortical circuits, and they build EWC as an analogue of this task-specific synaptic consolidation.[^k17-3521]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What is catastrophic forgetting?  
+  **A:** The abrupt loss of what a network learned earlier when it is trained on something new.
+- **Q:** Why does training on task B damage task A?  
+  **A:** The weights that matter for task A are changed to meet the objectives of task B.
+- **Q:** Who coined the term "catastrophic interference"?  
+  **A:** McCloskey and Cohen (1989).
+
 ## See also
 
 - [Continual learning](continual-learning.md)

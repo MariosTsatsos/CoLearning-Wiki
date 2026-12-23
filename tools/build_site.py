@@ -4,13 +4,15 @@ Usage:   python tools/build_site.py REPO_DIR OUT_DIR
 Needs:   pip install markdown
 
 Sections
-  1. Settings        every name, address and colour used below
-  2. Markdown        turning one Markdown file into HTML
-  3. Page shell      header, sidebar, tabs and footer around the HTML
-  4. Pages           entries, main page, references page, search index
-  5. Link check      every internal link must point to a page that was built
+  1. Settings      every name, address and number used below
+  2. Markdown      turning Markdown into HTML
+  3. Entries       reading one entry: title, kind, lead, quiz cards, links to other entries
+  4. Map           where each entry sits on the map
+  5. Page shell    header, sidebar, tabs and footer around the content
+  6. Pages         entries, main page, references page, study page, data for the scripts
+  7. Link check    every internal link must point to a page that was built
 """
-import datetime, html, json, os, re, sys
+import datetime, html, json, math, os, random, re, shutil, sys
 import markdown
 
 # ---------------------------------------------------------------- 1. Settings
@@ -20,63 +22,23 @@ BRANCH = "main"
 MARKDOWN_EXTENSIONS = ["tables", "footnotes", "toc", "sane_lists"]
 MIN_HEADINGS_FOR_CONTENTS = 3      # a contents box appears from this many sections
 SEARCH_SUMMARY_CHARS = 220         # length of the text kept per entry for the search box
-
-CSS = """
-:root{--line:#a2a9b1;--soft:#f8f9fa;--link:#1a56b0;--text:#202122;--muted:#54595d}
-*{box-sizing:border-box}
-body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:#f6f6f6}
-a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
-header.top{display:flex;align-items:center;gap:24px;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text)}.brand:hover{text-decoration:none}
-.mark{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border:2px solid var(--text);border-radius:50%;font:700 14px Georgia,serif}
-.name{font:22px "Linux Libertine",Georgia,"Times New Roman",serif}
-.search{position:relative;flex:1;max-width:460px}
-.search input{width:100%;padding:7px 10px;border:1px solid var(--line);border-radius:2px;font-size:14px}
-#hits{position:absolute;left:0;right:0;top:100%;margin:0;padding:0;list-style:none;background:#fff;border:1px solid var(--line);border-top:0;display:none;z-index:5}
-#hits li a{display:block;padding:6px 10px;color:var(--text)}#hits li a:hover{background:#eaf3ff;text-decoration:none}
-#hits small{display:block;color:var(--muted)}
-.frame{display:flex;max-width:1200px;margin:0 auto}
-nav.side{width:190px;flex:none;padding:18px 14px;font-size:13px}
-nav.side h3{margin:14px 0 4px;padding-bottom:2px;border-bottom:1px solid #c8ccd1;font-size:12px;font-weight:400;color:var(--muted)}
-nav.side ul{margin:0;padding:0;list-style:none}nav.side li{padding:2px 0}
-main{flex:1;min-width:0;margin:14px 14px 30px 0;padding:18px 28px 30px;background:#fff;border:1px solid var(--line)}
-.tabs{float:right;font-size:13px}.tabs a,.tabs span{margin-left:14px}.tabs span{font-weight:600}
-h1.title{margin:0;font:400 30px/1.3 "Linux Libertine",Georgia,"Times New Roman",serif;border-bottom:1px solid var(--line)}
-.sub{font-size:13px;color:var(--muted);margin:2px 0 14px}
-main h2{margin:26px 0 8px;font:400 23px/1.3 "Linux Libertine",Georgia,"Times New Roman",serif;border-bottom:1px solid var(--line)}
-main h3{font-size:17px;margin:18px 0 6px}
-table{border-collapse:collapse;margin:12px 0}th,td{border:1px solid var(--line);padding:6px 9px;vertical-align:top;text-align:left}th{background:#eaecf0}
-table.infobox{float:right;clear:right;width:290px;margin:4px 0 14px 22px;background:var(--soft);font-size:13.5px}
-table.infobox caption{padding:6px;font-weight:700;background:#dfe7f5;border:1px solid var(--line);border-bottom:0}
-table.infobox td:first-child{width:38%;background:#eef1f5}
-.contents{display:inline-block;margin:10px 0;padding:8px 16px 8px 10px;background:var(--soft);border:1px solid var(--line);font-size:14px}
-.contents b{display:block;text-align:center}.contents ul{margin:4px 0;padding-left:18px;list-style:decimal}
-code{background:#f1f2f4;padding:1px 4px;border-radius:2px;font-size:13.5px}
-sup a.footnote-ref::before{content:"["}sup a.footnote-ref::after{content:"]"}sup{line-height:0;font-size:11.5px}
-.footnote hr{display:none}.footnote ol{font-size:13.5px;padding-left:28px}.footnote p{margin:2px 0}
-li:target,sup:target{background:#eaf3ff}
-footer{max-width:1200px;margin:0 auto;padding:0 20px 30px 204px;font-size:12.5px;color:var(--muted)}
-@media (max-width:820px){.frame{display:block}nav.side{width:auto;padding:8px 14px}nav.side ul{display:flex;flex-wrap:wrap;gap:2px 14px}
- main{margin:0;padding:14px 16px;border-left:0;border-right:0}table.infobox{float:none;width:100%;margin:10px 0}footer{padding:12px 16px}.tabs{float:none;margin-bottom:6px}.tabs a:first-child,.tabs span:first-child{margin-left:0}}
-"""
-
-SEARCH_JS = """
-(function(){var root=document.body.getAttribute('data-root'),q=document.getElementById('q'),hits=document.getElementById('hits'),data=null;
-function show(){var s=q.value.trim().toLowerCase();hits.innerHTML='';if(!s||!data){hits.style.display='none';return}
- var found=data.filter(function(e){return (e.t+' '+e.s).toLowerCase().indexOf(s)>=0}).slice(0,8);
- found.forEach(function(e){var li=document.createElement('li'),a=document.createElement('a'),sm=document.createElement('small');
-  a.href=root+e.u;a.textContent=e.t;sm.textContent=e.s;a.appendChild(sm);li.appendChild(a);hits.appendChild(li)});
- hits.style.display=found.length?'block':'none'}
-q.addEventListener('input',show);q.addEventListener('focus',function(){if(data){show();return}
- fetch(root+'search.json').then(function(r){return r.json()}).then(function(d){data=d;show()})});
-document.addEventListener('click',function(ev){if(!ev.target.closest('.search'))hits.style.display='none'})})();
-"""
+MAP_WIDTH, MAP_HEIGHT = 1000, 640  # size of the map drawing
+MAP_ROUNDS = 400                   # rounds of the loop that spreads the entries out
+MAP_SEED = 7                       # fixed, so the map looks the same on every build
+MAP_LABEL_CHARS = 30               # longer titles are shortened on the map
+MAP_LABEL_WIDTH, MAP_LABEL_HEIGHT = 190, 56   # room kept free around each entry for its label
+MAP_LABEL_ROUNDS = 200             # rounds of the loop that separates overlapping labels
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 # ---------------------------------------------------------------- 2. Markdown
 def to_html(text):
     """Markdown to HTML. Returns the HTML and the list of section headings."""
     md = markdown.Markdown(extensions=MARKDOWN_EXTENSIONS)
     return md.convert(text), md.toc_tokens
+
+def inline(text):
+    """One line of Markdown to HTML, without the surrounding paragraph."""
+    return re.sub(r"^<p>|</p>$", "", markdown.markdown(text.strip()))
 
 def fix_links(page_html):
     """Links between Markdown files become links between built pages."""
@@ -89,30 +51,127 @@ def plain(text):
     text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
     return re.sub(r"[*`]", "", text).strip()
 
-# ---------------------------------------------------------------- 3. Page shell
-def shell(root, title, body, entries, source_path):
+# ---------------------------------------------------------------- 3. Entries
+def read_entry(slug, text):
+    """Splits one entry file into the parts the site needs."""
+    title = re.search(r"^# (.+)$", text, flags=re.M).group(1).strip()
+    kind = re.search(r"^\| \*\*Kind\*\* \| (.+?) \|$", text, flags=re.M)
+    body = re.sub(r"^# .+\n", "", text, count=1)                                   # the title goes into the shell
+    body = re.sub(r"^\[Main page\]\([^)]*\) \| \[References\]\([^)]*\)\s*$", "", body, flags=re.M)
+    cards = []
+    quiz = re.search(r"^## Quiz\n(.*?)(?=^## )", body, flags=re.S | re.M)
+    if quiz:                                                                       # "- **Q:** ... / **A:** ..." pairs become flashcards
+        cards = [(inline(q), inline(a)) for q, a in re.findall(r"^- \*\*Q:\*\* (.+?)\s*\n\s+\*\*A:\*\* (.+?)\s*$", quiz.group(1), flags=re.M)]
+        body = body.replace(quiz.group(0), "## Quiz\n\n<!-- quiz -->\n\n", 1)
+    if "## Sources" in body and "[^" in body:                                      # numbered references sit above the source list
+        body = body.replace("## Sources", "## References\n\n///Footnotes Go Here///\n\n## Sources", 1)
+    lead = next((p for p in body.split("\n\n") if p.strip() and not p.lstrip().startswith(("<!--", "|", "#", "["))), "")
+    links = set(re.findall(r"\]\(([a-z0-9-]+)\.md\)", text)) - {slug}
+    return {"slug": slug, "title": title, "kind": kind.group(1) if kind else "Other", "body": body,
+            "cards": cards, "lead": plain(lead)[:SEARCH_SUMMARY_CHARS], "links": links}
+
+def cards_html(entry):
+    if not entry["cards"]:
+        return ""
+    items = "".join(f'<details class="card" data-i="{i}"><summary>{q}</summary><div class="ans">{a}</div></details>'
+                    for i, (q, a) in enumerate(entry["cards"]))
+    return f'<div class="cards" data-slug="{entry["slug"]}">{items}</div><p class="small">Questions written by Claude from the statements above. Your answers are saved in this browser only.</p>'
+
+# ---------------------------------------------------------------- 4. Map
+def map_positions(n, edges):
+    """Spreads n points out: linked points pull together, all points push apart. Same result on every build."""
+    rnd = random.Random(MAP_SEED)
+    w, h, pad = MAP_WIDTH, MAP_HEIGHT, 70
+    pos = [[rnd.uniform(pad, w - pad), rnd.uniform(pad, h - pad)] for _ in range(n)]
+    ideal = 0.85 * math.sqrt((w * h) / max(n, 1))                                  # the distance two linked points settle at
+    for step in range(MAP_ROUNDS):
+        move = [[0.0, 0.0] for _ in range(n)]
+        for i in range(n):
+            for j in range(i + 1, n):
+                dx, dy = pos[i][0] - pos[j][0], pos[i][1] - pos[j][1]
+                d = max(math.hypot(dx, dy), 1.0)
+                push = ideal * ideal / d
+                move[i][0] += dx / d * push; move[i][1] += dy / d * push
+                move[j][0] -= dx / d * push; move[j][1] -= dy / d * push
+        for i, j in edges:
+            dx, dy = pos[i][0] - pos[j][0], pos[i][1] - pos[j][1]
+            d = max(math.hypot(dx, dy), 1.0)
+            pull = d * d / ideal
+            move[i][0] -= dx / d * pull; move[i][1] -= dy / d * pull
+            move[j][0] += dx / d * pull; move[j][1] += dy / d * pull
+        heat = (w / 12) * (1 - step / MAP_ROUNDS)                                  # points move less as the loop goes on
+        for i in range(n):
+            move[i][0] += (w / 2 - pos[i][0]) * 0.02; move[i][1] += (h / 2 - pos[i][1]) * 0.02   # gentle pull to the middle
+            d = max(math.hypot(*move[i]), 1.0)
+            pos[i][0] = min(w - pad, max(pad, pos[i][0] + move[i][0] / d * min(d, heat)))
+            pos[i][1] = min(h - pad - 20, max(pad / 2, pos[i][1] + move[i][1] / d * min(d, heat)))
+    for _ in range(MAP_LABEL_ROUNDS):                                             # then move apart any two entries whose labels would overlap
+        moved = False
+        for i in range(n):
+            for j in range(i + 1, n):
+                dx, dy = pos[j][0] - pos[i][0], pos[j][1] - pos[i][1]
+                over_x, over_y = MAP_LABEL_WIDTH - abs(dx), MAP_LABEL_HEIGHT - abs(dy)
+                if over_x <= 0 or over_y <= 0:
+                    continue
+                moved = True
+                if over_y < over_x:                                               # the smaller shift wins
+                    shift = over_y / 2 * (1 if dy >= 0 else -1)
+                    pos[i][1] -= shift; pos[j][1] += shift
+                else:
+                    shift = over_x / 2 * (1 if dx >= 0 else -1)
+                    pos[i][0] -= shift; pos[j][0] += shift
+        for q in pos:
+            q[0] = min(w - pad, max(pad, q[0])); q[1] = min(h - pad / 2 - 20, max(pad / 2, q[1]))
+        if not moved:
+            break
+    return pos
+
+def map_svg(entries, edges, pos, kinds):
+    e = html.escape
+    degree = [sum(1 for a, b in edges if i in (a, b)) for i in range(len(entries))]
+    lines = "".join(f'<line x1="{pos[a][0]:.0f}" y1="{pos[a][1]:.0f}" x2="{pos[b][0]:.0f}" y2="{pos[b][1]:.0f}" data-a="{entries[a]["slug"]}" data-b="{entries[b]["slug"]}"/>'
+                    for a, b in edges)
+    nodes = ""
+    for i, en in enumerate(entries):
+        r = min(22, 8 + 1.5 * degree[i])
+        label = re.sub(r"\s*\(.*\)$", "", en["title"])
+        label = label if len(label) <= MAP_LABEL_CHARS else label[:MAP_LABEL_CHARS - 1] + "…"
+        nodes += (f'<a href="concepts/{en["slug"]}.html" class="node kind-{kinds.index(en["kind"])}" data-s="{en["slug"]}"><title>{e(en["title"])}</title>'
+                  f'<circle cx="{pos[i][0]:.0f}" cy="{pos[i][1]:.0f}" r="{r:.0f}"/><text x="{pos[i][0]:.0f}" y="{pos[i][1] + r + 15:.0f}">{e(label)}</text></a>')
+    legend = "".join(f'<span class="key kind-{i}"><i></i>{e(k)}</span>' for i, k in enumerate(kinds))
+    return (f'<svg id="mapsvg" viewBox="0 0 {MAP_WIDTH} {MAP_HEIGHT}" role="img" aria-label="Map of the entries"><g class="edges">{lines}</g><g class="nodes">{nodes}</g></svg>'
+            f'<p class="legend">{legend}<span class="key"><i class="ring"></i>not read yet</span><span class="key"><i class="full"></i>read</span></p>'
+            '<p class="small">A line joins two entries when one links to the other. Larger circles have more links. Click a circle to open the entry.</p>')
+
+# ---------------------------------------------------------------- 5. Page shell
+def shell(root, title, body, entries, source_path, slug=""):
     """Wraps page content in the header, sidebar, tabs and footer. root is '' or '../'."""
     e = html.escape
-    side = "".join(f'<li><a href="{root}concepts/{s}.html">{e(t)}</a></li>' for s, t in entries)
-    tabs = (f'<div class="tabs"><span>Article</span><a href="{REPO_URL}/edit/{BRANCH}/{source_path}">Edit</a>'
-            f'<a href="{REPO_URL}/commits/{BRANCH}/{source_path}">History</a></div>')
+    side = "".join(f'<li><a href="{root}concepts/{en["slug"]}.html" data-s="{en["slug"]}">{e(en["title"])}</a></li>' for en in entries)
+    tabs = ""
+    if source_path:
+        tabs = (f'<div class="tabs"><span>Article</span><a href="{REPO_URL}/edit/{BRANCH}/{source_path}">Edit</a>'
+                f'<a href="{REPO_URL}/commits/{BRANCH}/{source_path}">History</a></div>')
+    read_button = '<button id="mark-read" class="btn" type="button">Mark as read</button>' if slug else ""
     built = datetime.date.today().isoformat()
+    page_title = e(title) if title == SITE_NAME else e(title) + " - " + SITE_NAME
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title) if title == SITE_NAME else e(title) + ' - ' + SITE_NAME}</title><link rel="stylesheet" href="{root}style.css"></head>
-<body data-root="{root}">
+<title>{page_title}</title><link rel="stylesheet" href="{root}style.css"></head>
+<body data-root="{root}" data-slug="{slug}">
 <header class="top"><a class="brand" href="{root}index.html"><span class="mark">CW</span><span class="name">{SITE_NAME}</span></a>
 <div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
 <div class="frame"><nav class="side">
-<h3>Navigation</h3><ul><li><a href="{root}index.html">Main page</a></li><li><a href="{root}references.html">References</a></li></ul>
-<h3>Entries</h3><ul>{side}</ul>
+<h3>Navigation</h3><ul><li><a href="{root}index.html">Main page</a></li><li><a href="{root}index.html#map">Map</a></li><li><a href="{root}study.html">Flashcards</a></li><li><a href="{root}references.html">References</a></li></ul>
+<h3>Your progress</h3><div id="pmini" class="pmini"></div>
+<h3>Entries</h3><ul id="side-entries">{side}</ul>
 <h3>Contribute</h3><ul><li><a href="{REPO_URL}">Repository on GitHub</a></li><li><a href="{REPO_URL}/new/{BRANCH}/concepts">Add an entry</a></li></ul>
 </nav>
-<main>{tabs}<h1 class="title">{e(title)}</h1><div class="sub">From the {SITE_NAME}</div>
+<main>{tabs}<h1 class="title">{e(title)}</h1><div class="sub">From the {SITE_NAME} {read_button}</div>
 {body}
 </main></div>
 <footer>Built on {built} from the <a href="{REPO_URL}">CoLearning-Wiki repository</a>. Statements are cited to their sources. Sections marked "Added by Claude" are additions.</footer>
-<script src="{root}search.js"></script></body></html>
+<script src="{root}data.js"></script><script src="{root}app.js"></script></body></html>
 """
 
 def contents_box(tokens):
@@ -121,55 +180,63 @@ def contents_box(tokens):
     items = "".join(f'<li><a href="#{t["id"]}">{html.escape(t["name"])}</a></li>' for t in tokens)
     return f'<div class="contents"><b>Contents</b><ul>{items}</ul></div>'
 
-# ---------------------------------------------------------------- 4. Pages
+# ---------------------------------------------------------------- 6. Pages
 def build(repo, out):
     os.makedirs(os.path.join(out, "concepts"), exist_ok=True)
     files = sorted(f for f in os.listdir(os.path.join(repo, "concepts")) if f.endswith(".md") and not f.startswith("_"))
-    raw = {f[:-3]: open(os.path.join(repo, "concepts", f), encoding="utf-8").read() for f in files}
-    title_of = {s: re.search(r"^# (.+)$", t, flags=re.M).group(1).strip() for s, t in raw.items()}
-    entries = sorted(title_of.items(), key=lambda kv: kv[1].lower())
-    search = []
+    found = {f[:-3]: read_entry(f[:-3], open(os.path.join(repo, "concepts", f), encoding="utf-8").read()) for f in files}
+    readme = open(os.path.join(repo, "README.md"), encoding="utf-8").read()
+    order = [s for s in re.findall(r"\]\(concepts/([a-z0-9-]+)\.md\)", readme) if s in found]   # reading order = order on the main page
+    order += [s for s in sorted(found) if s not in order]
+    entries = [found[s] for s in order]
+    by_title = sorted(entries, key=lambda en: en["title"].lower())
+    index_of = {en["slug"]: i for i, en in enumerate(entries)}
+    edges = sorted({tuple(sorted((index_of[en["slug"]], index_of[t]))) for en in entries for t in en["links"] if t in index_of})
+    kinds = sorted({en["kind"] for en in entries})
 
-    for slug, text in raw.items():
-        title = title_of[slug]
-        text = re.sub(r"^# .+\n", "", text, count=1)                       # title goes into the shell
-        text = re.sub(r"^\[Main page\]\([^)]*\) \| \[References\]\([^)]*\)\s*$", "", text, flags=re.M)
-        if "## Sources" in text and "[^" in text:                         # numbered references sit above the source list
-            text = text.replace("## Sources", "## References\n\n///Footnotes Go Here///\n\n## Sources", 1)
-        body, tokens = to_html(text)
+    for en in entries:
+        body, tokens = to_html(en["body"])
         body = re.sub(r"<!-- infobox -->\s*<table>\s*<thead>.*?</thead>",
-                      f'<table class="infobox"><caption>{html.escape(title)}</caption>', body, flags=re.S)
-        body = body.replace('<sup id="fnref', '&#8288;<sup id="fnref')   # no line break before a reference number
+                      f'<table class="infobox"><caption>{html.escape(en["title"])}</caption>', body, flags=re.S)
+        body = body.replace("<!-- quiz -->", cards_html(en))
+        body = body.replace('<sup id="fnref', '&#8288;<sup id="fnref')             # no line break before a reference number
         box = contents_box(tokens)
         if box:
             body = body.replace("<h2", box + "\n<h2", 1)
-        lead = next((p for p in text.split("\n\n") if p.strip() and not p.lstrip().startswith(("<!--", "|", "#", "["))), "")
-        search.append({"t": title, "u": f"concepts/{slug}.html", "s": plain(lead)[:SEARCH_SUMMARY_CHARS]})
-        page = shell("../", title, fix_links(body), entries, f"concepts/{slug}.md")
-        open(os.path.join(out, "concepts", slug + ".html"), "w", encoding="utf-8").write(page)
+        page = shell("../", en["title"], fix_links(body), by_title, f'concepts/{en["slug"]}.md', en["slug"])
+        open(os.path.join(out, "concepts", en["slug"] + ".html"), "w", encoding="utf-8").write(page)
 
-    for name, source, title in [("index", "README.md", SITE_NAME), ("references", "references.md", "References")]:
-        text = open(os.path.join(repo, source), encoding="utf-8").read()
-        text = re.sub(r"^# .+\n", "", text, count=1)
-        text = re.sub(r"^\[Index\]\([^)]*\)\s*$", "", text, flags=re.M)
-        body, _ = to_html(text)
-        open(os.path.join(out, name + ".html"), "w", encoding="utf-8").write(shell("", title, fix_links(body), entries, source))
+    # main page: progress box, then the entry list or the map
+    text = re.sub(r"^# .+\n", "", readme, count=1)
+    body, _ = to_html(text)
+    switch = '<div class="switch" role="group" aria-label="View"><button class="btn on" data-view="list" type="button">List</button><button class="btn" data-view="map" type="button">Map</button></div>'
+    main = (f'<div id="pbig" class="pbig"></div>{switch}<div id="view-list">{fix_links(body)}</div>'
+            f'<div id="view-map" hidden>{map_svg(entries, edges, map_positions(len(entries), edges), kinds)}</div>')
+    open(os.path.join(out, "index.html"), "w", encoding="utf-8").write(shell("", SITE_NAME, main, by_title, "README.md"))
 
-    open(os.path.join(out, "style.css"), "w", encoding="utf-8").write(CSS)
-    open(os.path.join(out, "search.js"), "w", encoding="utf-8").write(SEARCH_JS)
-    json.dump(search, open(os.path.join(out, "search.json"), "w", encoding="utf-8"), ensure_ascii=False)
-    return len(raw)
+    text = open(os.path.join(repo, "references.md"), encoding="utf-8").read()
+    text = re.sub(r"^\[Index\]\([^)]*\)\s*$", "", re.sub(r"^# .+\n", "", text, count=1), flags=re.M)
+    body, _ = to_html(text)
+    open(os.path.join(out, "references.html"), "w", encoding="utf-8").write(shell("", "References", fix_links(body), by_title, "references.md"))
 
-# ---------------------------------------------------------------- 5. Link check
+    study = '<div id="study" class="study"><p>The flashcards need JavaScript.</p></div>'
+    open(os.path.join(out, "study.html"), "w", encoding="utf-8").write(shell("", "Flashcards", study, by_title, ""))
+
+    data = {"entries": [{"s": en["slug"], "t": en["title"], "k": en["kind"], "sum": en["lead"], "c": en["cards"]} for en in entries]}
+    open(os.path.join(out, "data.js"), "w", encoding="utf-8").write("window.CW = " + json.dumps(data, ensure_ascii=False) + ";\n")
+    for name in ("style.css", "app.js"):
+        shutil.copy(os.path.join(HERE, "site", name), os.path.join(out, name))
+    return len(entries), sum(len(en["cards"]) for en in entries), len(edges)
+
+# ---------------------------------------------------------------- 7. Link check
 def check(out):
     """Every internal link must point to a built page, and every #anchor to an id on that page."""
-    problems, links = [], 0
-    pages = {}
+    problems, links, pages = [], 0, {}
     for folder, _, names in os.walk(out):
         for n in names:
             if n.endswith(".html"):
                 p = os.path.join(folder, n); pages[os.path.normpath(p)] = open(p, encoding="utf-8").read()
-    ids = {p: set(re.findall(r'\bid="([^"]+)"', t)) for p, t in pages.items()}
+    ids = {p: set(re.findall(r'\bid="([^"]+)"', t)) | {"map"} for p, t in pages.items()}
     for p, t in pages.items():
         for href in re.findall(r'href="([^"]+)"', t):
             if href.startswith(("http:", "https:", "mailto:")):
@@ -185,9 +252,9 @@ def check(out):
 
 if __name__ == "__main__":
     repo_dir, out_dir = sys.argv[1], sys.argv[2]
-    count = build(repo_dir, out_dir)
+    n_entries, n_cards, n_edges = build(repo_dir, out_dir)
     links, problems = check(out_dir)
-    print(f"entries built: {count} | internal links checked: {links} | problems: {len(problems)}")
+    print(f"entries built: {n_entries} | flashcards: {n_cards} | map links: {n_edges} | internal links checked: {links} | problems: {len(problems)}")
     for line in problems:
         print("  " + line)
     sys.exit(1 if problems else 0)

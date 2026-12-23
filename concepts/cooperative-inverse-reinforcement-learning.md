@@ -16,6 +16,15 @@ Cooperative inverse reinforcement learning is a setting in which the human princ
 - **Why it is an easier problem.** Learning to imitate one specific human's distribution, with frequent check-ins, does not involve nearly so many conceptual challenges as alignment in general.[^ga-cooperative-rl]
 - **Works named in the essay.** Hadfield-Menell et al., "Cooperative Inverse Reinforcement Learning" (2016), and Ross et al. (2010) for DAgger.[^ga-cooperative-rl]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** Who supplies the reward function?  
+  **A:** The human principal.
+- **Q:** What can the agent always do?  
+  **A:** Query the principal.
+
 ## See also
 
 - [Guardian angel (personalised language model)](guardian-angel.md)

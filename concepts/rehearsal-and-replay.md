@@ -22,6 +22,17 @@ Rehearsal means that, when new information is added, the network is also retrain
 - **Large language models.** Ibrahim et al. report that replay of previous data, combined with learning rate re-warming and re-decaying, is sufficient to match full re-training from scratch.[^i24]
 - **With large models.** Gwern argues that a small amount of replay, together with overparameterised models, largely solves catastrophic forgetting.[^ga-catastrophic-forgetting]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What is rehearsal?  
+  **A:** Retraining the network on some previously learned information when new information is added.
+- **Q:** What is generative replay?  
+  **A:** Rehearsal in which deep generative models produce the pseudo-data.
+- **Q:** Why do Kirkpatrick et al. call replay impractical for many tasks?  
+  **A:** The stored memories grow in proportion to the number of tasks.
+
 ## See also
 
 - [Catastrophic forgetting](catastrophic-forgetting.md)

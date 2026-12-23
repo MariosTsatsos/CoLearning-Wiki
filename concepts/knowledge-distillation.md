@@ -26,6 +26,17 @@ Knowledge distillation transfers capabilities from a teacher model to a student 
 
 - Self-Distillation Policy Optimization (SDPO) treats the current model, conditioned on feedback, as a self-teacher and distils its feedback-informed next-token predictions back into the policy, without any external teacher.[^h26-1]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What does knowledge distillation do?  
+  **A:** It transfers capabilities from a teacher to a student by matching their output distributions.
+- **Q:** Who generates the rollouts in on-policy distillation?  
+  **A:** The student.
+- **Q:** What does SDPO use as its teacher?  
+  **A:** The current model conditioned on feedback, a self-teacher.
+
 ## See also
 
 - [Learning without Forgetting (LwF)](learning-without-forgetting.md)

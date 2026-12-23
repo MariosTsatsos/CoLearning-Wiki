@@ -15,6 +15,15 @@ In active learning the learner chooses what to ask. Gwern says that choosing ada
 - **Starting material.** Lifelogging data may be useful for rapidly initialising a guardian angel, and simple questionnaires can reveal surprising personal facts.[^ga-active-learning]
 - **Work linked in the essay.** The "Active Learning Literature Survey".[^ga-active-learning]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What does the learner choose in active learning?  
+  **A:** What to ask.
+- **Q:** What gives cheap uncertainty estimates?  
+  **A:** Ensembles.
+
 ## See also
 
 - [Guardian angel (personalised language model)](guardian-angel.md)

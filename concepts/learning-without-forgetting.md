@@ -48,6 +48,17 @@ Learning without Forgetting (LwF) adds new capabilities to a convolutional neura
 
 - The images of the new task may be a poor sampling of the original task's domain.[^lh-2]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** Which data does LwF need?  
+  **A:** Only the data of the new task.
+- **Q:** What is recorded before training starts?  
+  **A:** The original network's responses on each new-task image.
+- **Q:** Which loss keeps the old-task outputs in place?  
+  **A:** The Knowledge Distillation loss, with temperature T = 2.
+
 ## See also
 
 - [Catastrophic forgetting](catastrophic-forgetting.md)

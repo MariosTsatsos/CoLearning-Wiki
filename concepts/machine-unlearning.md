@@ -33,6 +33,15 @@ LLM unlearning removes the influence of undesirable data, such as sensitive or i
 
 - The definition and paradigms of LLM unlearning, a taxonomy of existing studies, the approaches with their strengths and limitations, evaluation measures and benchmarks, and directions for future research.[^g25-1]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What is LLM unlearning?  
+  **A:** Removing the influence of undesirable data from a model while preserving its overall utility, without full retraining.
+- **Q:** What are the two data sets in the objective?  
+  **A:** The forget set and the retain set.
+
 ## See also
 
 - [Catastrophic forgetting](catastrophic-forgetting.md)

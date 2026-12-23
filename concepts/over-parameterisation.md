@@ -16,6 +16,15 @@ Gwern argues that sample efficiency can be an order of magnitude higher than und
 - **Against forgetting.** The essay says [catastrophic forgetting](catastrophic-forgetting.md) is largely solved by a small amount of replay together with overparameterised models.[^ga-catastrophic-forgetting]
 - **The same idea in EWC.** Many configurations of the parameters give the same performance, so a solution for task B is likely to lie close to the solution found for task A.[^k17-3522] See [elastic weight consolidation (EWC)](elastic-weight-consolidation.md).
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What does the essay call the simplest and easiest way to gain sample efficiency?  
+  **A:** Adding parameters.
+- **Q:** Which two things together does Gwern say largely solve catastrophic forgetting?  
+  **A:** A small amount of replay and overparameterised models.
+
 ## See also
 
 - [Catastrophic forgetting](catastrophic-forgetting.md)

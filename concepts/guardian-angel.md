@@ -38,6 +38,17 @@ A guardian angel is a personalised language model: a digital twin that emulates 
 
 - Dynamic evaluation costs over 3 times normal use, and a three-model ensemble over 6 times.[^ga-cost]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What is a guardian angel in Gwern's essay?  
+  **A:** A personalised language model that emulates one user's values and preferences.
+- **Q:** Name the five chatbot problems the essay lists.  
+  **A:** Mode collapse, laziness, brittleness, over-helpfulness and amnesia.
+- **Q:** What are the three core principles?  
+  **A:** Enhancement, not replacement; mental sovereignty; self-actualisation of the principal.
+
 ## See also
 
 - [Continual learning](continual-learning.md)

@@ -42,6 +42,17 @@ Elastic weight consolidation (EWC) is an algorithm that slows down learning on c
 
 - Wikipedia notes that the importance of the weights can be estimated in other ways than the Fisher information matrix.[^w-elastic-weight-consolidation]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What does EWC slow down?  
+  **A:** Learning on the weights that are important to previously seen tasks.
+- **Q:** What weights the penalty for each parameter?  
+  **A:** The diagonal of the Fisher information matrix.
+- **Q:** What does λ set?  
+  **A:** How important the old task is compared with the new one.
+
 ## See also
 
 - [Catastrophic forgetting](catastrophic-forgetting.md)

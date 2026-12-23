@@ -20,6 +20,15 @@ The stability-plasticity dilemma is the challenge of making an artificial neural
 - **Selective protection.** [EWC](elastic-weight-consolidation.md) selectively decreases the plasticity of weights. It allows fast learning rates on parameters that are poorly constrained by previous tasks and slow learning rates for those that are crucial.[^k17-3524]
 - **Learning rate in fine-tuning.** In the distillation experiments of Piskorz et al., mean out-of-distribution performance changed by at most 1.3 percentage points at the lower learning rate and dropped by 11.2 to 14.0 points at the higher one.[^p26-5]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What is the stability-plasticity dilemma?  
+  **A:** Making a network that is sensitive to new information but not disrupted by it.
+- **Q:** What happens when all weights are protected equally (L2)?  
+  **A:** Task A degrades much less, but task B cannot be learned properly.
+
 ## See also
 
 - [Catastrophic forgetting](catastrophic-forgetting.md)

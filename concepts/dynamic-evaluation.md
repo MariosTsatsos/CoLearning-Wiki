@@ -18,6 +18,17 @@ Dynamic evaluation is next-token training on new data on the fly, while the mode
 - **Cost.** Dynamic evaluation costs over 3 times normal use.[^ga-cost]
 - **Works named in the essay.** Krause et al., "Dynamic Evaluation of Transformer Language Models" (2019), and Rannen-Triki et al., "Revisiting Dynamic Evaluation" (2024).[^ga-cooperative-rl]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What is dynamic evaluation?  
+  **A:** Next-token training on new data on the fly, while the model is in use.
+- **Q:** When is it most beneficial?  
+  **A:** When the user's distribution diverges most from the training distribution.
+- **Q:** What does it cost, according to the essay?  
+  **A:** Over 3 times normal use.
+
 ## See also
 
 - [Continual learning](continual-learning.md)

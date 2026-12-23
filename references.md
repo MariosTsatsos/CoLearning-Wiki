@@ -95,15 +95,62 @@ Gwern. "Guardian Angels: LLM Personalization for Productivity and Security". Pub
 - How it was read: through a tool that returns a summary of the page, covering characters 0 to 100,000 of 108,162. The statements used in the entries were then checked against the page in a second pass: 28 of 32 were supported as written, and the other 4 were reworded to what the essay says.
 - Section links in the entries are built from the section headings and were not checked.
 
-## Candidates from the Gwern essay
+## Reading list
 
-Cited in [Gwern-GA](#gwern-ga); titles, authors and years as given there. None has been read yet. Chosen by Claude as the closest to the papers above.
+None of these has been read yet. "Cited by" names the sources in this register that cite the work. Details are as given in those sources' reference lists.
 
-| Work | Cited in section |
+### Cited by two or more of the sources
+
+| Work | Cited by |
+|---|---|
+| Hinton, Vinyals and Dean (2015), on knowledge distillation | Li and Hoiem; Piskorz et al.; Hübotter et al. |
+| Shenfeld, Pari and Agrawal (2025), "RL's Razor: Why Online Reinforcement Learning Forgets Less", [arXiv:2509.04259](https://arxiv.org/abs/2509.04259) | Piskorz et al.; Hübotter et al. |
+| Chen, Razin, Narasimhan and Chen (2025), "Retaining by Doing: The Role of On-Policy Data in Mitigating Forgetting", [arXiv:2510.18874](https://arxiv.org/abs/2510.18874) | Piskorz et al.; Hübotter et al. |
+| Lu and Thinking Machines Lab (2025), ["On-policy distillation"](https://thinkingmachines.ai/blog/on-policy-distillation/) | Piskorz et al.; Hübotter et al.; Gwern |
+| French (1999), "Catastrophic forgetting in connectionist networks", Trends in Cognitive Sciences 3(4), 128-135 | Kirkpatrick et al.; Wikipedia |
+| Ratcliff (1990), "Connectionist models of recognition memory: Constraints imposed by learning and forgetting functions", Psychological Review 97(2), 285-308 | Kirkpatrick et al.; Wikipedia |
+| Rusu et al. (2016), "Progressive neural networks", [arXiv:1606.04671](https://arxiv.org/abs/1606.04671) | Kirkpatrick et al.; Li and Hoiem |
+| Ross, Gordon and Bagnell (2011), "A reduction of imitation learning and structured prediction to no-regret online learning" (DAgger), AISTATS | Hübotter et al.; Gwern |
+
+### Cited by one of the sources
+
+| Work | Cited by |
+|---|---|
+| McClelland, McNaughton and O'Reilly (1995), "Why there are complementary learning systems in the hippocampus and neocortex", Psychological Review | Kirkpatrick et al. |
+| Robins (1995), "Catastrophic Forgetting, Rehearsal and Pseudorehearsal", Connection Science 7(2), 123-146 | Wikipedia |
+| Goodfellow, Mirza, Xiao, Courville and Bengio, "An empirical investigation of catastrophic forgetting in gradient-based neural networks", [arXiv:1312.6211](https://arxiv.org/abs/1312.6211) | Kirkpatrick et al. |
+| Zenke, Poole and Ganguli (2017), "Continual Learning Through Synaptic Intelligence", [arXiv:1703.04200](https://arxiv.org/abs/1703.04200) | Wikipedia |
+| Shin, Lee, Kim and Kim (2017), "Continual learning with deep generative replay" | Wikipedia |
+| van de Ven, Siegelmann and Tolias (2020), "Brain-inspired replay for continual learning with artificial neural networks", Nature Communications 11, 4069 | Wikipedia |
+| Agarwal et al. (2024), "On-policy distillation of language models: Learning from self-generated mistakes", ICLR | Hübotter et al. |
+| Shenfeld, Damani, Hübotter and Agrawal (2026), "Self-distillation enables continual learning", [arXiv:2601.19897](https://arxiv.org/abs/2601.19897) | Hübotter et al.; Piskorz et al. |
+| Mukherjee, Yuan, Hakkani-Tur and Peng (2025), "Reinforcement Learning Finetunes Small Subnetworks in Large Language Models", [arXiv:2505.11711](https://arxiv.org/abs/2505.11711) | Piskorz et al. |
+| Bourtoule et al. (2021), "Machine unlearning", IEEE Symposium on Security and Privacy | Yao et al. |
+| Maini et al. (2024), "TOFU: A task of fictitious unlearning for LLMs" | Geng2025 |
+| Liu et al. (2025), "Rethinking machine unlearning for large language models", Nature Machine Intelligence | Geng2025 |
+
+### Named in the Gwern essay
+
+Titles, authors and years as given there.
+
+| Work | Section of the essay |
 |---|---|
 | "CT0: Fine-tuned Language Models are Continual Learners", Scialom et al 2022 | Catastrophic Forgetting |
 | "Loss of Plasticity in Deep Continual Learning (Continual Backpropagation)", Dohare et al 2023 | Catastrophic Forgetting |
 | "Dynamic Evaluation of Transformer Language Models", Krause et al 2019 | Cooperative RL |
 | "Revisiting Dynamic Evaluation: Online Adaptation for Large Language Models", Rannen-Triki et al 2024 | Cooperative RL |
-| ["On-Policy Distillation"](https://thinkingmachines.ai/blog/on-policy-distillation/), Thinking Machines blog | Cooperative RL |
+| "Cooperative Inverse Reinforcement Learning", Hadfield-Menell et al 2016 | Cooperative RL |
 | "Synthetic continued pretraining", Yang et al 2024 | Generalizing |
+| "The Reversal Curse", Berglund et al 2023 | Generalizing |
+| Lampinen et al 2025, on generalisation from in-context learning and fine-tuning | Generalizing |
+
+### Suggested by Claude from memory
+
+Not cited in anything read so far, and not checked. The details must be verified before use.
+
+| Work | Why |
+|---|---|
+| van de Ven, Tuytelaars and Tolias (2022), "Three types of incremental learning", Nature Machine Intelligence | Task-, domain- and class-incremental learning |
+| Lopez-Paz and Ranzato (2017), "Gradient Episodic Memory for Continual Learning" | A replay method with a small memory |
+| Parisi et al. (2019), "Continual lifelong learning with neural networks: A review", Neural Networks | Review of the field |
+| De Lange et al. (2021), "A continual learning survey: Defying forgetting in classification tasks", IEEE TPAMI | Survey and comparison of methods |

@@ -17,6 +17,15 @@ Gwern reports that fine-tuning on data underperforms the same data placed in the
 - **A possible direction.** More meta-cognition during fine-tuning might help models connect facts.[^ga-generalizing]
 - **Works named in the essay.** Yang et al., "Synthetic continued pretraining" (2024); Berglund et al., "The Reversal Curse" (2023); Mayne et al., "Negation Neglect" (2026).[^ga-generalizing]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** According to Gwern, which does better: fine-tuning on data, or the same data in the context?  
+  **A:** The same data in the context.
+- **Q:** Name two odd weaknesses of pretraining mentioned in the essay.  
+  **A:** The reversal curse and negation neglect.
+
 ## See also
 
 - [Dynamic evaluation](dynamic-evaluation.md)

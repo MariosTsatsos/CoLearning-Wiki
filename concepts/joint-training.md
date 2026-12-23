@@ -19,6 +19,15 @@ In joint training, all parameters are optimised together on the data of all task
 - **Tasks that arrive in sequence.** Multitask learning can then be used only if the data are recorded by an episodic memory system and replayed to the network during training.[^k17-3521] See [rehearsal and replay](rehearsal-and-replay.md).
 - **Large language models.** Full re-training from scratch on all available data is the baseline that the continual pre-training of Ibrahim et al. is measured against.[^i24]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What is joint training?  
+  **A:** Optimising all parameters together on the data of all tasks, for example by interleaving samples.
+- **Q:** Why is it not always possible?  
+  **A:** It needs the training data of the earlier tasks, which may be unavailable.
+
 ## See also
 
 - [Catastrophic forgetting](catastrophic-forgetting.md)

@@ -31,6 +31,17 @@ Off-policy methods, such as supervised fine-tuning (SFT), learn from a fixed dat
 - SDPO is an on-policy algorithm that performs reinforcement learning via self-distillation.[^h26-3]
 - In the Atari agents of Kirkpatrick et al., action values are learned off-policy with an experience replay mechanism.[^k17-3524] See [rehearsal and replay](rehearsal-and-replay.md).
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** What do off-policy methods learn from?  
+  **A:** A fixed dataset or data-generating policy.
+- **Q:** What do on-policy methods train on?  
+  **A:** Outputs sampled from the model being optimised.
+- **Q:** In Piskorz et al., what largely governed forgetting?  
+  **A:** The learning rate.
+
 ## See also
 
 - [Knowledge distillation](knowledge-distillation.md)

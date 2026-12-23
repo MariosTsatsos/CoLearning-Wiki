@@ -34,6 +34,17 @@ Continual learning is the ability to learn consecutive tasks without forgetting 
 
 - Li and Hoiem describe their problem as similar in spirit to transfer, multitask and lifelong learning.[^lh-1]
 
+## Quiz
+
+Questions written by Claude from the statements above. On the website they work as flashcards.
+
+- **Q:** How do Kirkpatrick et al. define continual learning?  
+  **A:** The ability to learn consecutive tasks without forgetting how to perform previously trained tasks.
+- **Q:** Name three things that make it hard in real-world settings.  
+  **A:** The sequence of tasks may not be labelled, tasks may switch unpredictably, and a task may not recur for a long time.
+- **Q:** Which three ingredients do Ibrahim et al. combine to match full re-training?  
+  **A:** Learning rate re-warming, learning rate re-decaying and replay of previous data.
+
 ## See also
 
 - [Catastrophic forgetting](catastrophic-forgetting.md)
