@@ -1,47 +1,41 @@
 # On-policy and off-policy learning
 
-[Index](../README.md) | [References](../references.md)
+[Main page](../README.md) | [References](../references.md)
 
-## Summary
+<!-- infobox -->
+| | |
+|---|---|
+| **Kind** | Distinction between training regimes |
+| **Examples** | SFT (off-policy), RLVR (on-policy)[^p26-1] |
 
-Off-policy methods, such as supervised fine-tuning (SFT), learn from a fixed dataset or data-generating policy. On-policy methods, such as reinforcement learning with verifiable rewards (RLVR), train repeatedly on outputs sampled from the model being optimised ([Piskorz2026, p. 1][p26-p1]).
+Off-policy methods, such as supervised fine-tuning (SFT), learn from a fixed dataset or data-generating policy. On-policy methods, such as reinforcement learning with verifiable rewards (RLVR), train repeatedly on outputs sampled from the model being optimised.[^p26-1]
 
-## Explanation
+## In distillation
 
-### In distillation
+- Off-policy distillation trains the student on fixed teacher-generated responses. On-policy distillation lets the student generate the trajectories and asks the teacher for token-level supervision along them.[^p26-3] See [knowledge distillation](knowledge-distillation.md).
 
-- Off-policy distillation trains the student on fixed teacher-generated responses. On-policy distillation lets the student generate the trajectories and asks the teacher for token-level supervision along them ([Piskorz2026, p. 3][p26-p3]). See [Knowledge distillation](knowledge-distillation.md).
+## What has been claimed for on-policy training
 
-### What has been claimed for on-policy training
+- Reduced [catastrophic forgetting](catastrophic-forgetting.md), sparser parameter updates and improved generalisation.[^p26-1]
+- Piskorz et al. note that much of this evidence compares SFT with RLVR, or otherwise varies several aspects of the training recipe at once.[^p26-3]
 
-- Reduced [Catastrophic forgetting](catastrophic-forgetting.md), sparser parameter updates and improved generalisation ([Piskorz2026, p. 1][p26-p1]).
-- Piskorz et al. note that much of this evidence compares SFT with RLVR, or otherwise varies several aspects of the training recipe at once ([Piskorz2026, p. 3][p26-p3]).
+## What the controlled comparison found
 
-### What the controlled comparison found
+- On-policy rollouts gave no consistent advantage in in-distribution performance, forgetting or update sparsity.[^p26-6]
+- KL direction more clearly distinguished task performance, and learning rate largely governed forgetting and sparsity.[^p26-6]
+- On-policy data improved generalisation to harder variants of the Countdown arithmetic task under both KL directions, but the advantage did not reliably persist after subsequent RLVR.[^p26-1]
 
-- On-policy rollouts gave no consistent advantage in in-distribution performance, forgetting or update sparsity ([Piskorz2026, p. 6][p26-p6]).
-- KL direction more clearly distinguished task performance, and learning rate largely governed forgetting and sparsity ([Piskorz2026, p. 6][p26-p6]).
-- On-policy data improved generalisation to harder variants of the Countdown arithmetic task under both KL directions, but the advantage did not reliably persist after subsequent RLVR ([Piskorz2026, p. 1][p26-p1]).
+## In reinforcement learning
 
-### In reinforcement learning
+- RLVR methods learn only from a scalar outcome reward per attempt, which creates a credit-assignment bottleneck.[^h26-1]
+- SDPO is an on-policy algorithm that performs reinforcement learning via self-distillation.[^h26-3]
+- In the Atari agents of Kirkpatrick et al., action values are learned off-policy with an experience replay mechanism.[^k17-3524] See [rehearsal and replay](rehearsal-and-replay.md).
 
-- RLVR methods learn only from a scalar outcome reward per attempt, which creates a credit-assignment bottleneck ([Hubotter2026, p. 1][h26-p1]).
-- SDPO is an on-policy algorithm that performs reinforcement learning via self-distillation ([Hubotter2026, p. 3][h26-p3]).
-- In the Atari agents of Kirkpatrick et al., action values are learned off-policy with an experience replay mechanism ([Kirkpatrick2017, p. 3524][k17]). See [Rehearsal and replay](rehearsal-and-replay.md).
-
-## Links
+## See also
 
 - [Knowledge distillation](knowledge-distillation.md)
 - [Catastrophic forgetting](catastrophic-forgetting.md)
 - [Rehearsal and replay](rehearsal-and-replay.md)
-
-## References
-
-- [Piskorz2026](../references.md#piskorz2026): Piskorz et al. (2026), "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics". [arXiv:2609.35259v1](https://arxiv.org/abs/2609.35259v1)
-- [Hubotter2026](../references.md#hubotter2026): Hübotter et al. (2026), "Reinforcement Learning via Self-Distillation". [arXiv:2601.20802v2](https://arxiv.org/abs/2601.20802v2)
-- [Kirkpatrick2017](../references.md#kirkpatrick2017): Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)
-
-Each citation in the text opens its source, at the cited page where the link allows it. Page numbers are those of the file that was read.
 
 ## Added by Claude
 
@@ -49,11 +43,19 @@ Everything in this section is Claude's and does not come from the sources.
 
 - **Policy:** the rule by which a model chooses its next output or action.
 - **Rollout:** an output sequence generated by a policy.
-- The Zotero list also has a web article by Bhattacharyya on this topic. It has not been read: there is no file for it, and a web search did not find it.
+- A web article by Bhattacharyya on this topic is on the reading list. It has not been read.
 
-[h26-p1]: https://arxiv.org/pdf/2601.20802v2#page=1
-[h26-p3]: https://arxiv.org/pdf/2601.20802v2#page=3
-[k17]: https://doi.org/10.1073/pnas.1611835114
-[p26-p1]: https://arxiv.org/pdf/2609.35259v1#page=1
-[p26-p3]: https://arxiv.org/pdf/2609.35259v1#page=3
-[p26-p6]: https://arxiv.org/pdf/2609.35259v1#page=6
+## Sources
+
+- [Piskorz2026](../references.md#piskorz2026): Piskorz et al. (2026), "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics". [arXiv:2609.35259v1](https://arxiv.org/abs/2609.35259v1)
+- [Hubotter2026](../references.md#hubotter2026): Hübotter et al. (2026), "Reinforcement Learning via Self-Distillation". [arXiv:2601.20802v2](https://arxiv.org/abs/2601.20802v2)
+- [Kirkpatrick2017](../references.md#kirkpatrick2017): Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)
+
+Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.
+
+[^p26-1]: Piskorz et al. (2026), p. 1. [arXiv:2609.35259v1, page 1](https://arxiv.org/pdf/2609.35259v1#page=1)
+[^p26-3]: Piskorz et al. (2026), p. 3. [arXiv:2609.35259v1, page 3](https://arxiv.org/pdf/2609.35259v1#page=3)
+[^p26-6]: Piskorz et al. (2026), p. 6. [arXiv:2609.35259v1, page 6](https://arxiv.org/pdf/2609.35259v1#page=6)
+[^h26-1]: Hübotter et al. (2026), p. 1. [arXiv:2601.20802v2, page 1](https://arxiv.org/pdf/2601.20802v2#page=1)
+[^h26-3]: Hübotter et al. (2026), p. 3. [arXiv:2601.20802v2, page 3](https://arxiv.org/pdf/2601.20802v2#page=3)
+[^k17-3524]: Kirkpatrick et al. (2017), p. 3524. [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)

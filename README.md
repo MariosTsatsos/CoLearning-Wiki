@@ -20,5 +20,6 @@ A wiki dedicated to continuous learning literature
 
 ## How entries are built
 
-- One entry per concept: summary, explanation, links, references.
-- Statements come from the sources, and each citation opens its source. Anything else sits under "Added by Claude".
+- One entry per concept: lead paragraph, facts box, sections, see also, references.
+- Statements come from the sources. Each numbered reference opens its source. Anything else sits under "Added by Claude".
+- The website is built from these files with `tools/build_site.py`.
