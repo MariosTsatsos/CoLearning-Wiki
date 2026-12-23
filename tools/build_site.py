@@ -99,7 +99,7 @@ def shell(root, title, body, entries, source_path):
     built = datetime.date.today().isoformat()
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} - {SITE_NAME}</title><link rel="stylesheet" href="{root}style.css"></head>
+<title>{e(title) if title == SITE_NAME else e(title) + ' - ' + SITE_NAME}</title><link rel="stylesheet" href="{root}style.css"></head>
 <body data-root="{root}">
 <header class="top"><a class="brand" href="{root}index.html"><span class="mark">CW</span><span class="name">{SITE_NAME}</span></a>
 <div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>

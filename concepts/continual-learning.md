@@ -28,6 +28,7 @@ Continual learning is the ability to learn consecutive tasks without forgetting 
 - [Rehearsal and replay](rehearsal-and-replay.md): retrain on earlier data, or on stand-ins for them.
 - [Elastic weight consolidation (EWC)](elastic-weight-consolidation.md): slow down learning on the weights that matter for earlier tasks.
 - [Learning without Forgetting (LwF)](learning-without-forgetting.md): keep the old outputs fixed on the new data.
+- [Dynamic evaluation](dynamic-evaluation.md): keep training on new data while the model is in use.[^ga-cooperative-rl]
 
 ## Neighbouring fields
 
@@ -41,18 +42,20 @@ Continual learning is the ability to learn consecutive tasks without forgetting 
 - [Rehearsal and replay](rehearsal-and-replay.md)
 - [Elastic weight consolidation (EWC)](elastic-weight-consolidation.md)
 - [Learning without Forgetting (LwF)](learning-without-forgetting.md)
+- [Dynamic evaluation](dynamic-evaluation.md)
+- [Guardian angel (personalised language model)](guardian-angel.md)
 
 ## Added by Claude
 
 Everything in this section is Claude's and does not come from the sources.
 
 - Ibrahim et al. (2024) is cited from its abstract only. The paper itself has not been read: no copy of it was available.
-- The Gwern essay has a section called "Continual Learning". It is not used here yet, because only a partial fetch of the page was available.
 
 ## Sources
 
 - [Kirkpatrick2017](../references.md#kirkpatrick2017): Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)
 - [Ibrahim2024](../references.md#ibrahim2024): Ibrahim et al. (2024), "Simple and Scalable Strategies to Continually Pre-train Large Language Models" (abstract only). [arXiv:2403.08763](https://arxiv.org/abs/2403.08763)
+- [Gwern-GA](../references.md#gwern-ga): Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. [gwern.net/guardian-angel](https://gwern.net/guardian-angel)
 - [LiHoiem2018](../references.md#lihoiem2018): Li and Hoiem (2018), "Learning without Forgetting". [arXiv:1606.09282v3](https://arxiv.org/abs/1606.09282v3)
 
 Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.
@@ -60,4 +63,5 @@ Page numbers are those of the version that was read. Each numbered reference ope
 [^k17-3521]: Kirkpatrick et al. (2017), p. 3521. [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)
 [^k17-3523]: Kirkpatrick et al. (2017), p. 3523. [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)
 [^i24]: Ibrahim et al. (2024), abstract. [arXiv:2403.08763](https://arxiv.org/abs/2403.08763)
+[^ga-cooperative-rl]: Gwern, "Guardian Angels", section "Cooperative RL". [gwern.net/guardian-angel](https://gwern.net/guardian-angel#cooperative-rl)
 [^lh-1]: Li and Hoiem (2018), p. 1. [arXiv:1606.09282v3, page 1](https://arxiv.org/pdf/1606.09282v3#page=1)

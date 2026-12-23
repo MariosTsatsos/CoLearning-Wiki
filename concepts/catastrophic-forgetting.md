@@ -50,6 +50,7 @@ Catastrophic forgetting is the abrupt loss of what a neural network learned earl
 
 - [On-policy learning](on-policy-and-off-policy-learning.md) has been argued to reduce or prevent catastrophic forgetting. Piskorz et al. cite Shenfeld et al. (2025), Chen et al. (2025) and Shenfeld et al. (2026) for this claim.[^p26-1]
 - In their controlled distillation comparison, on-policy rollouts gave no consistent advantage in forgetting, and "learning rate largely governs forgetting and sparsity".[^p26-6]
+- Gwern argues that the problem is largely solved by a small amount of replay together with [overparameterised](over-parameterisation.md) models.[^ga-catastrophic-forgetting]
 
 ## Biology
 
@@ -66,6 +67,8 @@ Catastrophic forgetting is the abrupt loss of what a neural network learned earl
 - [Knowledge distillation](knowledge-distillation.md)
 - [On-policy and off-policy learning](on-policy-and-off-policy-learning.md)
 - [Machine unlearning](machine-unlearning.md)
+- [Over-parameterisation](over-parameterisation.md)
+- [Dynamic evaluation](dynamic-evaluation.md)
 
 ## Added by Claude
 
@@ -84,6 +87,7 @@ Everything in this section is Claude's and does not come from the sources.
 - [Kirkpatrick2017](../references.md#kirkpatrick2017): Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)
 - [LiHoiem2018](../references.md#lihoiem2018): Li and Hoiem (2018), "Learning without Forgetting". [arXiv:1606.09282v3](https://arxiv.org/abs/1606.09282v3)
 - [Piskorz2026](../references.md#piskorz2026): Piskorz et al. (2026), "On-Policy or Off-Policy Learning? A Systematic Study of Distillation Dynamics". [arXiv:2609.35259v1](https://arxiv.org/abs/2609.35259v1)
+- [Gwern-GA](../references.md#gwern-ga): Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. [gwern.net/guardian-angel](https://gwern.net/guardian-angel)
 
 Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.
 
@@ -101,3 +105,4 @@ Page numbers are those of the version that was read. Each numbered reference ope
 [^p26-5]: Piskorz et al. (2026), p. 5. [arXiv:2609.35259v1, page 5](https://arxiv.org/pdf/2609.35259v1#page=5)
 [^p26-1]: Piskorz et al. (2026), p. 1. [arXiv:2609.35259v1, page 1](https://arxiv.org/pdf/2609.35259v1#page=1)
 [^p26-6]: Piskorz et al. (2026), p. 6. [arXiv:2609.35259v1, page 6](https://arxiv.org/pdf/2609.35259v1#page=6)
+[^ga-catastrophic-forgetting]: Gwern, "Guardian Angels", section "Catastrophic Forgetting". [gwern.net/guardian-angel](https://gwern.net/guardian-angel#catastrophic-forgetting)

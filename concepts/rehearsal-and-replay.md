@@ -20,6 +20,7 @@ Rehearsal means that, when new information is added, the network is also retrain
 - **Cost.** Recording the data of every task in an episodic memory and replaying them needs an amount of stored memories proportional to the number of tasks. Kirkpatrick et al. call this impractical for large numbers of tasks.[^k17-3521]
 - **Experience replay in reinforcement learning.** It lets learning in the DQN be based on interleaved and uncorrelated experiences. The EWC agent of Kirkpatrick et al. has memory on two timescales: experience replay over short timescales and [EWC](elastic-weight-consolidation.md) over longer ones.[^k17-3524]
 - **Large language models.** Ibrahim et al. report that replay of previous data, combined with learning rate re-warming and re-decaying, is sufficient to match full re-training from scratch.[^i24]
+- **With large models.** Gwern argues that a small amount of replay, together with overparameterised models, largely solves catastrophic forgetting.[^ga-catastrophic-forgetting]
 
 ## See also
 
@@ -27,6 +28,7 @@ Rehearsal means that, when new information is added, the network is also retrain
 - [Joint training](joint-training.md)
 - [Continual learning](continual-learning.md)
 - [Elastic weight consolidation (EWC)](elastic-weight-consolidation.md)
+- [Over-parameterisation](over-parameterisation.md)
 
 ## Added by Claude
 
@@ -41,6 +43,7 @@ Everything in this section is Claude's and does not come from the sources.
 - [Wikipedia-CI](../references.md#wikipedia-ci): Wikipedia, "Catastrophic interference", version last edited on 27 November 2026. [Version read](https://en.wikipedia.org/w/index.php?title=Catastrophic_interference&oldid=1388210478)
 - [Kirkpatrick2017](../references.md#kirkpatrick2017): Kirkpatrick et al. (2017), "Overcoming catastrophic forgetting in neural networks". [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)
 - [Ibrahim2024](../references.md#ibrahim2024): Ibrahim et al. (2024), "Simple and Scalable Strategies to Continually Pre-train Large Language Models" (abstract only). [arXiv:2403.08763](https://arxiv.org/abs/2403.08763)
+- [Gwern-GA](../references.md#gwern-ga): Gwern, "Guardian Angels: LLM Personalization for Productivity and Security", published 2025-12-01, modified 2026-06-10. [gwern.net/guardian-angel](https://gwern.net/guardian-angel)
 
 Page numbers are those of the version that was read. Each numbered reference opens its source, at the cited page where the link allows it.
 
@@ -48,3 +51,4 @@ Page numbers are those of the version that was read. Each numbered reference ope
 [^k17-3521]: Kirkpatrick et al. (2017), p. 3521. [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)
 [^k17-3524]: Kirkpatrick et al. (2017), p. 3524. [doi:10.1073/pnas.1611835114](https://doi.org/10.1073/pnas.1611835114)
 [^i24]: Ibrahim et al. (2024), abstract. [arXiv:2403.08763](https://arxiv.org/abs/2403.08763)
+[^ga-catastrophic-forgetting]: Gwern, "Guardian Angels", section "Catastrophic Forgetting". [gwern.net/guardian-angel](https://gwern.net/guardian-angel#catastrophic-forgetting)

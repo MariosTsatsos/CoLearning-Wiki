@@ -2,7 +2,7 @@
 
 [Index](README.md)
 
-Source register for the CoLearning Wiki. Status on 23 Dec 2026. Page numbers in the entries are the pages of the file that was read. "sha256" is the first 12 characters of that file's checksum.
+Source register for the CoLearning Wiki. Page numbers in the entries are the pages of the file that was read. "sha256" is the first 12 characters of that file's checksum.
 
 ## Read from file
 
@@ -85,14 +85,15 @@ Bhattacharyya. "The Fundamental Choice in Reinforcement Learning: On-Policy vs. 
 
 - Title and author from the Zotero list. A web search did not find the page. No file in the Zotero storage folder.
 
-## Web essay, not used yet
+## Web essay
 
 ### Gwern-GA
 
-Gwern. "Guardian Angels: LLM Personalization for Productivity and Security".
+Gwern. "Guardian Angels: LLM Personalization for Productivity and Security". Published 2025-12-01, modified 2026-06-10.
 
 - Link: [gwern.net/guardian-angel](https://gwern.net/guardian-angel)
-- Read through a fetch tool only, which covered characters 0 to 100,000 of 108,097. No saved copy yet.
+- How it was read: through a tool that returns a summary of the page, covering characters 0 to 100,000 of 108,162. The statements used in the entries were then checked against the page in a second pass: 28 of 32 were supported as written, and the other 4 were reworded to what the essay says.
+- Section links in the entries are built from the section headings and were not checked.
 
 ## Candidates from the Gwern essay
 
