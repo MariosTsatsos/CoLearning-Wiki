@@ -1,5 +1,5 @@
 # CoLearning-Wiki
-A wiki dedicated to continuous learning literature
+A wiki dedicated to continual learning literature
 
 ## Entries
 
