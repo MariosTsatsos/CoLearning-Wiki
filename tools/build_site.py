@@ -25,6 +25,10 @@ SEARCH_SUMMARY_CHARS = 220         # length of the text kept per entry for the s
 MAP_WIDTH, MAP_HEIGHT = 1000, 640  # size of the map drawing
 MAP_ROUNDS = 400                   # rounds of the loop that spreads the entries out
 MAP_SEED = 7                       # fixed, so the map looks the same on every build
+SITE_FILES = ("style.css", "app.js",                       # files copied as they are from tools/site/
+              "logo.svg", "logo-xmas.svg",                  # the logo and its Christmas version (drawings)
+              "favicon.ico", "favicon-xmas.ico",            # browser tab icons, made by tools/make_icons.py
+              "icon-180.png", "icon-xmas-180.png")          # phone home-screen icons, made by tools/make_icons.py
 MAP_LABEL_CHARS = 30               # longer titles are shortened on the map
 MAP_LABEL_WIDTH, MAP_LABEL_HEIGHT = 190, 56   # room kept free around each entry for its label
 MAP_LABEL_ROUNDS = 200             # rounds of the loop that separates overlapping labels
@@ -157,9 +161,10 @@ def shell(root, title, body, entries, source_path, slug=""):
     page_title = e(title) if title == SITE_NAME else e(title) + " - " + SITE_NAME
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{page_title}</title><link rel="stylesheet" href="{root}style.css"></head>
+<title>{page_title}</title><link rel="stylesheet" href="{root}style.css">
+<link id="icon-ico" rel="icon" href="{root}favicon.ico" sizes="48x48"><link id="icon-svg" rel="icon" type="image/svg+xml" href="{root}logo.svg"><link id="icon-touch" rel="apple-touch-icon" href="{root}icon-180.png"></head>
 <body data-root="{root}" data-slug="{slug}">
-<header class="top"><a class="brand" href="{root}index.html"><span class="mark">CW</span><span class="name">{SITE_NAME}</span></a>
+<header class="top"><a class="brand" href="{root}index.html"><img id="logo" class="mark" src="{root}logo.svg" width="40" height="40" alt=""><span class="name">{SITE_NAME}</span></a>
 <div class="search"><input id="q" type="search" placeholder="Search the wiki" autocomplete="off" aria-label="Search the wiki"><ul id="hits"></ul></div></header>
 <div class="frame"><nav class="side">
 <h3>Navigation</h3><ul><li><a href="{root}index.html">Main page</a></li><li><a href="{root}index.html#map">Map</a></li><li><a href="{root}study.html">Flashcards</a></li><li><a href="{root}references.html">References</a></li></ul>
@@ -224,7 +229,7 @@ def build(repo, out):
 
     data = {"entries": [{"s": en["slug"], "t": en["title"], "k": en["kind"], "sum": en["lead"], "c": en["cards"]} for en in entries]}
     open(os.path.join(out, "data.js"), "w", encoding="utf-8").write("window.CW = " + json.dumps(data, ensure_ascii=False) + ";\n")
-    for name in ("style.css", "app.js"):
+    for name in SITE_FILES:
         shutil.copy(os.path.join(HERE, "site", name), os.path.join(out, name))
     return len(entries), sum(len(en["cards"]) for en in entries), len(edges)
 
