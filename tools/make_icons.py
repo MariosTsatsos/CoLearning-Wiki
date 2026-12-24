@@ -14,7 +14,7 @@ LOGOS = {"logo.svg": ("favicon.ico", "icon-180.png"),            # drawing -> (b
          "logo-xmas.svg": ("favicon-xmas.ico", "icon-xmas-180.png")}
 TAB_SIZES = (16, 32, 48)        # picture sizes, in pixels, stored inside each .ico file
 PHONE_SIZE = 180                # size of the phone home-screen icon
-PHONE_SAMPLE = (0.5, 0.03)      # where the tile colour is read from the logo: half-way across, 3% down from the top
+PHONE_MARGIN = 14               # white border around the logo on the phone icon (phones show no transparency)
 
 # ---------------------------------------------------------------- 2. Drawing to picture
 def picture(svg_path, size):
@@ -28,12 +28,11 @@ def main():
         src = os.path.join(SITE, svg)
         sizes = [picture(src, s) for s in TAB_SIZES]
         sizes[-1].save(os.path.join(SITE, tab_icon), format="ICO", sizes=[(s, s) for s in TAB_SIZES], append_images=sizes[:-1])
-        logo = picture(src, PHONE_SIZE)
-        tile_colour = logo.getpixel((int(PHONE_SIZE * PHONE_SAMPLE[0]), int(PHONE_SIZE * PHONE_SAMPLE[1])))
-        card = Image.new("RGBA", (PHONE_SIZE, PHONE_SIZE), tile_colour)   # phones show no transparency and round the corners themselves,
-        card.paste(logo, (0, 0), logo)                                    # so the tile colour fills the whole square
+        card = Image.new("RGBA", (PHONE_SIZE, PHONE_SIZE), "white")
+        logo = picture(src, PHONE_SIZE - 2 * PHONE_MARGIN)
+        card.paste(logo, (PHONE_MARGIN, PHONE_MARGIN), logo)
         card.convert("RGB").save(os.path.join(SITE, phone_icon))
-        print(f"{svg} -> {tab_icon} {TAB_SIZES}, {phone_icon} {PHONE_SIZE}x{PHONE_SIZE}, tile colour read: {tile_colour}")
+        print(f"{svg} -> {tab_icon} {TAB_SIZES}, {phone_icon} {PHONE_SIZE}x{PHONE_SIZE}")
 
 if __name__ == "__main__":
     main()
